@@ -31,14 +31,15 @@ export component MainWindow inherits Window {
     in property <string> employee_count: "0";
     callback toggle_language();
 
-    HorizontalLayout {
-        spacing: 0px;
-        layout-direction: root.is_rtl ? LayoutDirection.rtl : LayoutDirection.ltr;
-
-        Rectangle {
-            width: 242px;
-            background: #0f1f2e;
+    Rectangle {
+        x: root.is_rtl ? root.width - 242px : 0px;
+        y: 0px;
+        width: 242px;
+        height: root.height;
+        background: #0f1f2e;
             VerticalLayout {
+                width: 242px;
+                height: root.height;
                 padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px;
                 spacing: 24px;
                 HorizontalLayout {
@@ -64,11 +65,17 @@ export component MainWindow inherits Window {
                 Rectangle { vertical-stretch: 1; }
                 Text { text: "Supra HR  •  0.1.0"; color: #7e91a2; font-size: 11px; }
             }
-        }
+    }
 
-        Rectangle {
-            background: #f4f6f9;
+    Rectangle {
+        x: root.is_rtl ? 0px : 242px;
+        y: 0px;
+        width: root.width - 242px;
+        height: root.height;
+        background: #f4f6f9;
             VerticalLayout {
+                width: root.width - 242px;
+                height: root.height;
                 padding-top: 24px; padding-bottom: 24px; padding-left: 32px; padding-right: 32px;
                 spacing: 22px;
                 HorizontalLayout {
@@ -145,6 +152,5 @@ export component MainWindow inherits Window {
                 }
                 Rectangle { vertical-stretch: 1; }
             }
-        }
     }
 }
