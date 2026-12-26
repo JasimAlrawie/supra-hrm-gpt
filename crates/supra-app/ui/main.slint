@@ -1,0 +1,150 @@
+import { Button, CheckBox, ScrollView } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: app_title;
+    min-width: 1100px;
+    min-height: 680px;
+    preferred-width: 1440px;
+    preferred-height: 900px;
+    background: #f4f6f9;
+
+    in property <bool> is_rtl: false;
+    in property <string> app_title: "Supra HR";
+    in property <string> welcome: "";
+    in property <string> dashboard_label: "";
+    in property <string> employees_label: "";
+    in property <string> attendance_label: "";
+    in property <string> leave_label: "";
+    in property <string> payroll_label: "";
+    in property <string> reports_label: "";
+    in property <string> settings_label: "";
+    in property <string> active_employees_label: "";
+    in property <string> attendance_today_label: "";
+    in property <string> pending_leave_label: "";
+    in property <string> payroll_month_label: "";
+    in property <string> quick_actions_label: "";
+    in property <string> add_employee_label: "";
+    in property <string> record_attendance_label: "";
+    in property <string> new_payroll_label: "";
+    in property <string> recent_activity_label: "";
+    in property <string> ready_message: "";
+    in property <string> employee_count: "0";
+    callback toggle_language();
+
+    HorizontalLayout {
+        spacing: 0px;
+        layout-direction: root.is_rtl ? LayoutDirection.rtl : LayoutDirection.ltr;
+
+        Rectangle {
+            width: 242px;
+            background: #0f1f2e;
+            VerticalLayout {
+                padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px;
+                spacing: 24px;
+                HorizontalLayout {
+                    spacing: 10px;
+                    Rectangle { width: 34px; height: 34px; border-radius: 10px; background: #14b8a6;
+                        Text { text: "S"; color: white; font-size: 18px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { text: root.app_title; color: #f8fafc; font-size: 18px; font-weight: 700; vertical-alignment: center; }
+                }
+                VerticalLayout {
+                    spacing: 6px;
+                    for item[index] in [root.dashboard_label, root.employees_label, root.attendance_label, root.leave_label, root.payroll_label, root.reports_label, root.settings_label]:
+                        Rectangle {
+                            height: 42px;
+                            border-radius: 8px;
+                            background: index == 0 ? #17413f : transparent;
+                            HorizontalLayout {
+                                padding-left: 12px; padding-right: 12px; spacing: 12px;
+                                Text { text: ["◫", "♙", "◷", "◉", "▤", "▥", "⚙"][index]; width: 20px; color: index == 0 ? #5eead4 : #9fb0bf; font-size: 16px; vertical-alignment: center; }
+                                Text { text: item; color: index == 0 ? #ccfbf1 : #bdc9d4; font-size: 14px; vertical-alignment: center; }
+                            }
+                        }
+                }
+                Rectangle { vertical-stretch: 1; }
+                Text { text: "Supra HR  •  0.1.0"; color: #7e91a2; font-size: 11px; }
+            }
+        }
+
+        Rectangle {
+            background: #f4f6f9;
+            VerticalLayout {
+                padding-top: 24px; padding-bottom: 24px; padding-left: 32px; padding-right: 32px;
+                spacing: 22px;
+                HorizontalLayout {
+                    spacing: 16px;
+                    VerticalLayout {
+                        spacing: 3px;
+                        Text { text: root.dashboard_label; color: #0f172a; font-size: 23px; font-weight: 700; }
+                        Text { text: root.welcome; color: #64748b; font-size: 13px; }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Button { text: root.is_rtl ? "English  ·  EN" : "العربية  ·  AR"; clicked => { root.toggle_language(); } }
+                    Rectangle { width: 38px; height: 38px; border-radius: 19px; background: #dce8e7;
+                        Text { text: "HR"; color: #0f766e; font-size: 12px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; } }
+                }
+
+                Text { text: root.welcome; color: #0f172a; font-size: 20px; font-weight: 650; }
+
+                HorizontalLayout {
+                    spacing: 16px;
+                    for card[index] in [root.active_employees_label, root.attendance_today_label, root.pending_leave_label, root.payroll_month_label]:
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 132px;
+                            border-radius: 12px;
+                            background: white;
+                            border-width: 1px; border-color: #e2e8f0;
+                            VerticalLayout {
+                                padding: 18px;
+                                spacing: 14px;
+                                Text { text: card; color: #64748b; font-size: 13px; }
+                                Text { text: index == 0 ? root.employee_count : "—"; color: #0f172a; font-size: 27px; font-weight: 700; }
+                            }
+                        }
+                }
+
+                HorizontalLayout {
+                    spacing: 18px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        border-radius: 12px; background: white; border-width: 1px; border-color: #e2e8f0;
+                        VerticalLayout {
+                            padding: 20px; spacing: 18px;
+                            Text { text: root.quick_actions_label; color: #0f172a; font-size: 16px; font-weight: 650; }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                Button { text: "+  " + root.add_employee_label; }
+                                Button { text: "◷  " + root.record_attendance_label; }
+                                Button { text: "▤  " + root.new_payroll_label; }
+                            }
+                            Rectangle { height: 1px; background: #eef2f6; }
+                            Text { text: root.recent_activity_label; color: #0f172a; font-size: 15px; font-weight: 650; }
+                            Rectangle {
+                                vertical-stretch: 1; border-radius: 10px; background: #f8fafc;
+                                VerticalLayout {
+                                    padding: 18px; spacing: 8px;
+                                    Text { text: "◉"; color: #0f766e; font-size: 22px; }
+                                    Text { text: root.ready_message; color: #475569; font-size: 13px; }
+                                }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        width: 280px;
+                        border-radius: 12px; background: white; border-width: 1px; border-color: #e2e8f0;
+                        VerticalLayout {
+                            padding: 20px; spacing: 14px;
+                            Text { text: root.attendance_today_label; color: #0f172a; font-size: 16px; font-weight: 650; }
+                            Rectangle { height: 1px; background: #eef2f6; }
+                            Text { text: "—"; color: #0f766e; font-size: 32px; font-weight: 700; }
+                            Text { text: root.ready_message; color: #64748b; font-size: 12px; wrap: word-wrap; }
+                            Rectangle { vertical-stretch: 1; }
+                        }
+                    }
+                }
+                Rectangle { vertical-stretch: 1; }
+            }
+        }
+    }
+}

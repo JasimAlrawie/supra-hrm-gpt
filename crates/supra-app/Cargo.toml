@@ -1,0 +1,16 @@
+[package]
+name = "supra-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+slint = { version = "1", default-features = false, features = ["std", "compat-1-2", "renderer-skia"] }
+directories = "5"
+supra-db = { path = "../supra-db" }
+supra-i18n = { path = "../supra-i18n" }
+
+[build-dependencies]
+slint-build = "1"
+winresource = "0.1"
